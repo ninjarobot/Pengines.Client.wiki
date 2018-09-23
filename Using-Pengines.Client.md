@@ -2,9 +2,12 @@ _An introduction to working with Prolog from F# using the Pengines.Client._
 
 ## Prolog Fundamentals
 
+### Logic Programming
+Logic programming made entirely by defining logical statements.  In Prolog, you define things that are `true` and send the Prolog engine off to find solutions that fit your query that are `true` statements.
+
 ### Terms
 
-The language is conceptually simple.  The fundamental building blocks are `terms`, which represent everything in an application.  All of the data is defined in terms, operators are terms, predicates and logic are also terms.  
+The language is conceptually simple.  The fundamental building blocks are `terms`, which represent everything in an application.  All of the data is defined in terms, operators are terms, predicates and logic are also terms.
 
 ```fsharp
 type Operator = 
@@ -21,6 +24,17 @@ and Term =
     | DictTerm of Map<string, Term>
     | Operator of Operator
 ```
+
+An `atom` is effectively a fixed string, that you would use in a larger predicate.
+* hello
+* 'Hello, my name is Jeff.'
+* super_power
+
+A `number` is a constant number, and may be an integer or floating point number.
+* 42
+* 99.9999999
+
+A `variable` is a placeholder for solutions to a Prolog query.
 
 ## Pengines
 Pengines is a SWI-Prolog module that allows prolog code to be executed in a sandbox, in it's own thread with a dedicated dynamic clause database and queues for processing requests and returning responses.  This makes it possible to build a distributed applications running in a Prolog engine.  An HTTP server runs on top of this to serve as a back end for applications using the Pengines.Client.  The Pengines server can run on Windows, Linux, or macOS.
