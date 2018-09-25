@@ -86,7 +86,9 @@ Who = han ;
 Who = greedo.
 ```
 
-Prolog figured out the (trivial) solutions for who has a blaster based on the facts it was given.  There's also another fact, because `greedo` and `han` both `shot`, but also, `died(greedo)`.  There's no way to really know for sure, but these two aimed blasters at each other, both shot, but only one died.  It's reasonable to say that the impact of the first shot disturbed the aim of the second shot so it missed, meaning that whoever died fired the second shot.  Again, there's no way to know for sure, but let's write a predicate on what we know and let Prolog solve for `shot_first(Who)`:
+Prolog figured out the (trivial) solutions for who has a blaster based on the facts it was given and a rule, which defines a _relationship_ between those two pieces of data.
+
+There's also another fact, because `greedo` and `han` both `shot`, but also, `died(greedo)`.  There's no way to really know for sure, but these two aimed blasters at each other, both shot, but only one died.  It's reasonable to say that the impact of the first shot disturbed the aim of the second shot so it missed, meaning that whoever died fired the second shot.  Again, there's no way to know for sure, but let's write a predicate on what we know and let Prolog solve for `shot_first(Who)`:
 
 ```prolog
 
@@ -102,17 +104,19 @@ We've defined a predicate, the `shot_first` functor, with an arity of 1.  Let's 
 Who = han .
 ```
 
+We've given our Prolog engine some knowledge in the form of facts and rules, and it can start to use the knowledge to make inferences.
+
 These examples were not too complex, certainly something that could have been done just as easily in F#.  
 
 ```fsharp
 > let shot_first shooters whoDied =
-    shooters |> List.filter (fun s -> s <> whoDied);;
+    shooters |> List.find (fun s -> s <> whoDied);;
 
 > shot_first ["han"; "greedo"] "greedo";;
-val it : string list = ["han"]
+val it : string = "han"
 ```
 
-We've given our Prolog engine some knowledge in the form of facts and rules, and it can start to use the knowledge to make inferences.
+Wait, that _was_ really easy in F#.  Why use Prolog?  What happens in F# when there is more than one solution?  We keep a list of results and operate on all items in the list.  If our operations on that list result in some more lists for each, we just keep working through all that data looking for our solution.  Before long, it can get pretty complex to find a solution amongst lists and lists of possibilities.  Let's try it!
 
 ## Pengines
 Pengines is a SWI-Prolog module that allows prolog code to be executed in a sandbox, in it's own thread with a dedicated dynamic clause database and queues for processing requests and returning responses.  This makes it possible to build a distributed applications running in a Prolog engine.  An HTTP server runs on top of this to serve as a back end for applications using the Pengines.Client.  The Pengines server can run on Windows, Linux, or macOS.
